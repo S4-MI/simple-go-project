@@ -12,17 +12,7 @@ type TaskStore struct {
 }
 
 func NewTaskStore(db *sql.DB) *TaskStore {
-	return &TaskStore{db: db}
-}
-
-func InitDb(path string) (*sql.DB, error) {
-	db, err := sql.Open("sqlite", path)
-
-	if err != nil {
-		return nil, err
-	}
-
-	_, err = db.Exec(`
+	db.Exec(`
 		CREATE TABLE IF NOT EXISTS tasks (
 			id 			INTEGER PRIMARY KEY AUTOINCREMENT,
 			title		TEXT NOT NULL,
@@ -31,7 +21,7 @@ func InitDb(path string) (*sql.DB, error) {
 		)
 	`)
 
-	return db, err
+	return &TaskStore{db: db}
 }
 
 func (s *TaskStore) List() ([]model.Task, error) {
