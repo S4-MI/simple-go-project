@@ -1,0 +1,15 @@
+# Binary
+todo-api
+
+# Database file
+*.db
+
+# Environment variables
+.env
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
